@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"> <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuclear Data Platform</title> <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@1.2.1/dist/chartjs-plugin-zoom.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Nuclear Reactor Neutron Flux Monitoring</h1> <nav>
+            <a href="/">Home</a> <a href="/anomalies">Anomaly Reports</a> </nav>
+    </header>
+
+    <main>
+        <section id="dashboard-overview">
+            <h2>Overall Status</h2> <div class="kpi-cards">
+                <div class="card">
+                    <h3>Total Sensor Count</h3> <p id="total-sensors">Loading...</p>
+                </div>
+                <div class="card">
+                    <h3>Anomalies Detected (Last 24 Hours)</h3> <p id="recent-anomalies">Loading...</p>
+                </div>
+                <div class="card">
+                    <h3>Average Flux Value</h3> <p id="avg-flux">Loading...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="sensor-charts">
+            <h2>Sensor Data Visualizations</h2> <label for="sensor-select">Select Sensor:</label> <select id="sensor-select"></select>
+            <div class="filter-controls">
+            <label for="start-date">Start Date:</label>
+            <input type="date" id="start-date">
+            <label for="end-date">End Date:</label>
+            <input type="date" id="end-date">
+            <button id="apply-filters-btn">Apply Filters</button>
+        </div>
+
+            <div class="chart-container">
+                <canvas id="neutronFluxChart"></canvas>
+            </div>
+            <button id="reset-zoom-btn" style="margin-top: 10px;">Reset Zoom</button>
+        </section>
+
+        <section id="recent-anomalies-list">
+            <h2>Recent Anomalies</h2> <table id="anomalies-table">
+                <thead>
+                    <tr>
+                        <th>Timestamp</th> <th>Sensor ID</th> <th>Neutron Flux</th> <th>Anomaly Score</th> </tr>
+                </thead>
+                <tbody>
+                    <tr><td colspan="4">Loading...</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Nuclear Data Platform. All rights reserved.</p> </footer>
+
+    <div id="anomalyDetailModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Anomaly Details</h2> <div id="modal-body-content">
+                <p><strong>Data ID:</strong> <span id="detail-data-id"></span></p>
+                <p><strong>Sensor ID:</strong> <span id="detail-sensor-id"></span></p>
+                <p><strong>Timestamp:</strong> <span id="detail-timestamp"></span></p>
+                <p><strong>Neutron Flux:</strong> <span id="detail-neutron-flux"></span></p>
+                <p><strong>Is Anomaly?:</strong> <span id="detail-is-anomaly"></span></p> <p><strong>Anomaly Score:</strong> <span id="detail-anomaly-score"></span></p>
+                <p><strong>Model:</strong> <span id="detail-predicted-by-model"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

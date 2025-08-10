@@ -1,0 +1,16 @@
+# Python Sanal Ortamı
+venv/
+.venv/
+
+# Model Dosyaları
+*.pkl
+*.joblib
+*.h5
+
+# Veritabanı Dosyaları (SQLite için)
+*.db
+
+# Cache Dosyaları
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
